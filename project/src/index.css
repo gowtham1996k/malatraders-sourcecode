@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy: #101d2c;
+    --charcoal: #192735;
+    --warm-white: #f7f8f6;
+    --copper: #d97736;
+    --light-grey: #e9edf0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-[#F7F8F6] text-[#101D2C] font-sans;
+  }
+
+  ::selection {
+    @apply bg-[#D97736] text-white;
+  }
+}
+
+@layer utilities {
+  .section-pad {
+    @apply px-5 sm:px-8 lg:px-16 py-20 lg:py-28;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D97736];
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#D97736] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#c0632a] hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97736] disabled:opacity-60 disabled:hover:translate-y-0;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all duration-200 hover:border-white/60 hover:bg-white/15 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#101D2C]/20 bg-white px-6 py-3 text-sm font-semibold text-[#101D2C] transition-all duration-200 hover:border-[#D97736] hover:text-[#D97736] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97736];
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-[#101D2C]/15 bg-white px-4 py-3 text-sm text-[#101D2C] placeholder:text-[#101D2C]/40 outline-none transition-colors duration-200 focus:border-[#D97736] focus:ring-2 focus:ring-[#D97736]/25;
+  }
+  .label-field {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#101D2C]/70;
+  }
+}
+
+/* Scroll-triggered reveal animation */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    animation: none !important;
+  }
+}
+
+/* Modal entrance */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-panel {
+  animation: modal-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-overlay {
+  animation: overlay-in 0.2s ease-out;
+}
+
+/* Subtle texture for dark sections */
+.texture-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Animated flow on the global network map */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.gp-flow {
+  animation: dash-flow 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-flow {
+    animation: none;
+  }
+}
+
+/* Product filter transitions: cards animate in without relying on the
+   one-time scroll observer, so every category remains visible after filtering. */
+@keyframes product-card-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.product-card-enter {
+  min-width: 0;
+  animation: product-card-enter 420ms cubic-bezier(.22,1,.36,1) both;
+}
+.textile-section {
+  background-image:
+    linear-gradient(rgba(233,237,240,.94), rgba(233,237,240,.97)),
+    url("https://static.fibre2fashion.com/Newsresource/images/300/adobestock-966217736_311835.jpeg");
+  background-size: cover;
+  background-position: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card-enter { animation: none; }
+}
+
+.contact-textile-bg {
+  background-image:
+    linear-gradient(rgba(233,237,240,.95), rgba(233,237,240,.97)),
+    url("https://static.fibre2fashion.com/Newsresource/images/300/adobestock-1104595401_311917.jpg");
+  background-size: cover;
+  background-position: center;
+}
